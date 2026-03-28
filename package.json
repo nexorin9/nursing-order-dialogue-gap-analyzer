@@ -1,0 +1,32 @@
+{
+  "name": "nursing-order-dialogue-gap-analyzer",
+  "version": "1.0.0",
+  "description": "NLP对比护理记录与医嘱文本，检测护理记录中从未提及的「沉默医嘱」，识别执行/记录缺口，输出对话缺口报告和HTML可视化。",
+  "main": "dist/index.js",
+  "bin": {
+    "nursing-order-gap-analyzer": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc && node dist/cli.js",
+    "start": "node dist/cli.js",
+    "test": "jest",
+    "analyze": "node dist/cli.js analyze"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.5.0",
+    "jest": "^30.3.0",
+    "ts-jest": "^29.4.6",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "commander": "^14.0.3",
+    "csv-parse": "^6.2.1",
+    "echarts": "^6.0.0"
+  }
+}

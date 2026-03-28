@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "detection": {
+    "windowHours": 24,
+    "mentionThreshold": 0.3,
+    "longTermWindowDays": 7,
+    "highGapLevelOnly": false
+  },
+  "csv": {
+    "skipBom": true,
+    "trimWhitespace": true,
+    "skipEmptyLines": true,
+    "skipHeader": true
+  },
+  "department": {
+    "mappings": [
+      { "original": "内科一病区", "normalized": "内科" },
+      { "original": "内科二病区", "normalized": "内科" },
+      { "original": "外科一病区", "normalized": "外科" },
+      { "original": "外科二病区", "normalized": "外科" }
+    ],
+    "priority": ["急诊科", "ICU", "手术室", "内科", "外科"],
+    "exclude": ["体检科", "预防保健科"]
+  },
+  "report": {
+    "format": "both",
+    "outputDir": "output",
+    "htmlTitle": "护理-医嘱对话缺口分析报告",
+    "includeSummary": true,
+    "dateFormat": "iso",
+    "maxGaps": 1000
+  },
+  "keyword": {
+    "drugNamesPath": "./src/data/drug-names.json",
+    "operationNamesPath": "./src/data/operation-names.json",
+    "enableFuzzyMatch": true,
+    "minKeywordLength": 2
+  },
+  "logLevel": "info",
+  "verbose": false,
+  "enableCache": false,
+  "cacheDir": ".cache",
+  "tempDir": ".temp",
+  "timeout": 300000,
+  "maxMemory": 512
+}
